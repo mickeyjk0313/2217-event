@@ -176,7 +176,9 @@ h1 small{display:block;font-size:11px;font-weight:600;color:var(--sub);letter-sp
     miya: 'https://gom-s3-user-avatar.s3.us-west-2.amazonaws.com/wp-content/uploads/2025/09/jump_icon_40154.png',
     factory: 'https://gom-s3-user-avatar.s3.us-west-2.amazonaws.com/wp-content/uploads/2025/07/jump_icon_40104-%E5%89%AF%E6%9C%AC-1.png',
     canyon: 'https://gom-s3-user-avatar.s3.us-west-2.amazonaws.com/wp-content/uploads/2025/08/%E5%B3%A1%E8%B0%B7%E4%BC%9A%E6%88%98.png',
-    deam: 'https://gom-s3-user-avatar.s3.us-west-2.amazonaws.com/wp-content/uploads/2025/09/jump_icon_40608.png'
+    deam: 'https://gom-s3-user-avatar.s3.us-west-2.amazonaws.com/wp-content/uploads/2025/09/jump_icon_40608.png',
+    // 요새: 공식 wiki에 이벤트 아이콘이 없어 게임 요새 건물 이미지 사용
+    fortress: 'https://www.whiteoutsurvivalwiki.com/wp-content/themes/whiteout-wiki-local/assets/images/catalog/alliance-fort/fortress-battles.webp?ver=1787395602'
   };
 
   function icon(imgUrl, label) {
@@ -250,6 +252,11 @@ h1 small{display:block;font-size:11px;font-weight:600;color:var(--sub);letter-sp
       add(clone(d), icon(ICONS.deam, '드엠'));
     }
 
+    // 요새 : 매주 금요일
+    for (let d = new Date(2026, 6, 3); d <= end; d.setDate(d.getDate() + 7)) {
+      if (d.getDay() === 5) add(clone(d), icon(ICONS.fortress, '요새'));
+    }
+
     return map;
   }
 
@@ -265,6 +272,7 @@ h1 small{display:block;font-size:11px;font-weight:600;color:var(--sub);letter-sp
     '무공':    { bg:'#ffe9d6', fg:'#b85c0e' },
     '광산':    { bg:'#e2e8f0', fg:'#475569' },
     '조이':    { bg:'#fde4f0', fg:'#c2327a' },
+    '요새':    { bg:'#d6eefb', fg:'#0369a1' },
     '곰':      { bg:'#fdf0d3', fg:'#97690a' }
   };
   const ORDER = Object.keys(META);
