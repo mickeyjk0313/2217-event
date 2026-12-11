@@ -95,13 +95,14 @@ h1 small{display:block;font-size:11px;font-weight:600;color:var(--sub);letter-sp
 .row .d{margin-left:auto;font-size:12px;font-weight:850;color:var(--blue);background:var(--blue-soft);padding:4px 10px;border-radius:99px;white-space:nowrap}
 .row .d.now{background:var(--blue);color:#fff}
 .foot{text-align:center;color:var(--faint);font-size:11px;font-weight:600;margin-top:18px}
-/* 요새 이미지는 가로로 긴 건물 그림(162x73). cover는 양쪽 탑이 잘리고 너무 커서,
-   contain으로 전체를 보이게 하되 박스 너비의 약 88%까지만 사용 (다른 아이콘과 비슷한 여백) */
-img[src*="fortress-battles"]{object-fit:contain !important;object-position:center}
-.big-chip img[src*="fortress-battles"]{padding:1px}
-.chip img[src*="fortress-battles"]{padding:1px}
-.leg img[src*="fortress-battles"]{padding:1px}
-.row img[src*="fortress-battles"]{padding:2px}
+/* 요새 이미지는 가로로 긴 건물 그림(162x73). 88%는 작고 cover는 너무 커서,
+   여백 없이 115%로 확대한 뒤 원래 박스 크기로 잘라냄: 양끝만 살짝 잘리고
+   탑은 대부분 보이며, 배경 박스와 레이아웃 크기는 다른 아이콘과 동일하게 유지 */
+img[src*="fortress-battles"]{object-fit:contain !important;object-position:center;padding:0 !important;transform:scale(1.15)}
+.big-chip img[src*="fortress-battles"]{clip-path:inset(6.52% round 5.2px)}
+.chip img[src*="fortress-battles"]{clip-path:inset(6.52% round 3.5px)}
+.leg img[src*="fortress-battles"]{clip-path:inset(6.52% round 4.3px)}
+.row img[src*="fortress-battles"]{clip-path:inset(6.52% round 8.7px)}
 
 @media(max-width:380px){
   .cell{min-height:68px;padding:4px 2px 5px;border-radius:11px}
@@ -185,7 +186,9 @@ img[src*="fortress-battles"]{object-fit:contain !important;object-position:cente
     canyon: 'https://gom-s3-user-avatar.s3.us-west-2.amazonaws.com/wp-content/uploads/2025/08/%E5%B3%A1%E8%B0%B7%E4%BC%9A%E6%88%98.png',
     deam: 'https://gom-s3-user-avatar.s3.us-west-2.amazonaws.com/wp-content/uploads/2025/09/jump_icon_40608.png',
     // 요새: 공식 wiki에 이벤트 아이콘이 없어 게임 요새 건물 이미지 사용
-    fortress: 'https://www.whiteoutsurvivalwiki.com/wp-content/themes/whiteout-wiki-local/assets/images/catalog/alliance-fort/fortress-battles.webp?ver=1787395602'
+    fortress: 'https://www.whiteoutsurvivalwiki.com/wp-content/themes/whiteout-wiki-local/assets/images/catalog/alliance-fort/fortress-battles.webp?ver=1787395602',
+    // 꿈속기억 (Dreamscape Memory / 夢境尋憶): 게임 이벤트 아이콘
+    dream: 'https://wiki.wosforge.org/images/thumb/c/cd/Dreamscape_Memory.png/190px-Dreamscape_Memory.png'
   };
 
   function icon(imgUrl, label) {
@@ -264,6 +267,11 @@ img[src*="fortress-battles"]{object-fit:contain !important;object-position:cente
       if (d.getDay() === 5) add(clone(d), icon(ICONS.fortress, '요새'));
     }
 
+    // 꿈속기억 (꿈속 기억 찾기 / 夢境尋憶) : 4주 간격, 빙황 주 수~금, 수요일만 표시
+    for (let d = new Date(2026, 11, 16); d <= end; d.setDate(d.getDate() + 28)) {
+      if (d.getDay() === 3) add(clone(d), icon(ICONS.dream, '꿈속기억'));
+    }
+
     return map;
   }
 
@@ -280,6 +288,7 @@ img[src*="fortress-battles"]{object-fit:contain !important;object-position:cente
     '광산':    { bg:'#e2e8f0', fg:'#475569' },
     '조이':    { bg:'#fde4f0', fg:'#c2327a' },
     '요새':    { bg:'#d6eefb', fg:'#0369a1' },
+    '꿈속기억': { bg:'#fae8ff', fg:'#a21caf' },
     '곰':      { bg:'#fdf0d3', fg:'#97690a' }
   };
   const ORDER = Object.keys(META);
