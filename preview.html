@@ -95,6 +95,9 @@ h1 small{display:block;font-size:11px;font-weight:600;color:var(--sub);letter-sp
 .row .d{margin-left:auto;font-size:12px;font-weight:850;color:var(--blue);background:var(--blue-soft);padding:4px 10px;border-radius:99px;white-space:nowrap}
 .row .d.now{background:var(--blue);color:#fff}
 .foot{text-align:center;color:var(--faint);font-size:11px;font-weight:600;margin-top:18px}
+/* 요새 이미지는 가로로 긴 건물 그림(162x73)이라 contain이면 다른 아이콘보다 훨씬 작게 보임.
+   cover로 중앙을 채워 다른 정사각 아이콘과 같은 크기로 표시 (찌그러지지 않음) */
+img[src*="fortress-battles"]{object-fit:cover !important;object-position:center;padding:0 !important}
 
 @media(max-width:380px){
   .cell{min-height:68px;padding:4px 2px 5px;border-radius:11px}
