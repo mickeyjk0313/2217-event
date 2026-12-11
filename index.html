@@ -194,7 +194,7 @@ img[src*="winter-siege-fortress-gate"]{object-fit:cover !important;object-positi
     fortress: 'https://www.whiteoutsurvivalwiki.com/wp-content/themes/whiteout-wiki-local/assets/images/catalog/alliance-fort/fortress-battles.webp?ver=1787395602',
     // 꿈속기억 (Dreamscape Memory / 夢境尋憶): 공식 woswiki 이벤트 목록 아이콘 (whiteoutsurvival.wiki/event)
     dream: 'https://gof-global-wiki.s3.amazonaws.com/wp-content/uploads/2026/03/mjxyycon.png',
-    // 빙황/연작/연총: 공식 woswiki 이벤트 목록 아이콘 (whiteoutsurvival.wiki/event)
+    // 빙왕/연작/연총: 공식 woswiki 이벤트 목록 아이콘 (whiteoutsurvival.wiki/event)
     king: 'https://gof-global-wiki.s3.amazonaws.com/wp-content/uploads/2025/05/21151925/jump_icon_40115.png',
     showdown: 'https://gof-global-wiki.s3.amazonaws.com/wp-content/uploads/2025/09/%E8%81%94%E7%9B%9F%E5%A4%A7%E4%BD%9C%E6%88%98.png',
     mobilization: 'https://gof-global-wiki.s3.amazonaws.com/wp-content/uploads/2025/07/%E8%81%94%E7%9B%9F%E6%80%BB%E5%8A%A8%E5%91%98.png',
@@ -278,7 +278,7 @@ img[src*="winter-siege-fortress-gate"]{object-fit:cover !important;object-positi
       if (d.getDay() === 5) add(clone(d), icon(ICONS.fortress, '요새'));
     }
 
-    // 꿈속기억 (꿈속 기억 찾기 / 夢境尋憶) : 4주 간격, 빙황 주 수~금, 수요일만 표시
+    // 꿈속기억 (꿈속 기억 찾기 / 夢境尋憶) : 4주 간격, 빙왕 주 수~금, 수요일만 표시
     for (let d = new Date(2026, 11, 16); d <= end; d.setDate(d.getDate() + 28)) {
       if (d.getDay() === 3) add(clone(d), icon(ICONS.dream, '꿈속기억'));
     }
@@ -293,9 +293,9 @@ img[src*="winter-siege-fortress-gate"]{object-fit:cover !important;object-positi
       if (d.getDay() === 2) add(clone(d), icon(ICONS.siege, '바람의 공성전'));
     }
 
-    // 빙황 (빙원의 왕) : 4주 간격, 첫날 월요일만 표시
+    // 빙왕 (빙원의 왕) : 4주 간격, 첫날 월요일만 표시
     for (let d = new Date(2026, 11, 14); d <= end; d.setDate(d.getDate() + 28)) {
-      if (d.getDay() === 1) add(clone(d), icon(ICONS.king, '빙황'));
+      if (d.getDay() === 1) add(clone(d), icon(ICONS.king, '빙왕'));
     }
 
     // 연총 (연맹 총동원) : 4주 간격, 첫날 월요일만 표시
@@ -320,7 +320,7 @@ img[src*="winter-siege-fortress-gate"]{object-fit:cover !important;object-positi
     '조이':    { bg:'#fde4f0', fg:'#c2327a' },
     '요새':    { bg:'#d6eefb', fg:'#0369a1' },
     '꿈속기억': { bg:'#fae8ff', fg:'#a21caf' },
-    '빙황':    { bg:'#dbeafe', fg:'#1e40af', major:true },
+    '빙왕':    { bg:'#dbeafe', fg:'#1e40af', major:true },
     '바람의 공성전': { bg:'#ffe4e6', fg:'#be123c', major:true },
     '연작':    { bg:'#ecfccb', fg:'#3f6212' },
     '연총':    { bg:'#f5e6d3', fg:'#8a5a2b' },
