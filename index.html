@@ -430,16 +430,22 @@ img[src*="fortress-battles"]{object-fit:contain !important;object-position:cente
     selected = keyOf(now); currentYear = now.getFullYear(); currentMonth = now.getMonth(); render();
   });
 
-  // 좌우 스와이프로 달 이동
+  // 좌우 스와이프로 달 이동 — 달력 격자 안에서만.
+  // 아래 범례(가로 스크롤)·오늘 카드·다가오는 일정에서 쓸어넘겨도 달이 바뀌지 않음
   let tx = null, ty = null;
-  const cal = document.getElementById('cal');
-  cal.addEventListener('touchstart', e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive:true });
-  cal.addEventListener('touchend', e => {
+  const grid = document.getElementById('calendarGrid');
+  grid.addEventListener('touchstart', e => {
+    if (e.touches.length !== 1) { tx = ty = null; return; }
+    tx = e.touches[0].clientX; ty = e.touches[0].clientY;
+  }, { passive:true });
+  grid.addEventListener('touchend', e => {
     if (tx === null) return;
     const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+    // 충분히 길고(55px 초과) 세로보다 가로가 확실히 우세할 때만 달 이동
     if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.6) moveMonth(dx < 0 ? 1 : -1);
     tx = ty = null;
   }, { passive:true });
+  grid.addEventListener('touchcancel', () => { tx = ty = null; }, { passive:true });
 
   // 다크 모드
   const themeBtn = document.getElementById('themeBtn');
