@@ -201,7 +201,10 @@ img[src*="winter-siege-fortress-gate"]{object-fit:cover !important;object-positi
     // 바람의 공성전 (Winter Siege): 공식 이벤트 목록에 없어 공식 아트 사용
     siege: 'https://mobalyst.com/guides/whiteout-survival/winter-siege-fortress-gate-official.webp',
     // 얼불 (얼음과 불의 군가 리그 / 冰火戰歌聯賽): 공식 woswiki 이벤트 목록 아이콘
-    icefire: 'https://gof-global-wiki.s3.amazonaws.com/wp-content/uploads/2026/05/main_activity_icon_2980001.png'
+    icefire: 'https://gof-global-wiki.s3.amazonaws.com/wp-content/uploads/2026/05/main_activity_icon_2980001.png',
+    // 낚시/제설: 공식 woswiki 이벤트 목록 아이콘 (whiteoutsurvival.wiki/event)
+    fishing: 'https://gof-global-wiki.s3.amazonaws.com/wp-content/uploads/2025/05/21123327/jump_icon_40179.png',
+    snow: 'https://gof-global-wiki.s3.amazonaws.com/wp-content/uploads/2025/07/jump_icon_40772.png'
   };
 
   function icon(imgUrl, label) {
@@ -310,6 +313,17 @@ img[src*="winter-siege-fortress-gate"]{object-fit:cover !important;object-positi
       if (d.getDay() === 1) add(clone(d), icon(ICONS.icefire, '얼불'));
     }
 
+    // 4주 미니게임 순서 (서버 확인): 제설 → (SVS 주 없음) → 낚시 → 꿈속기억
+    // 낚시 (낚시 선수권 대회) : 4주 간격 화~목, 첫날 화요일만 표시 (2026-12-08 서버 확인)
+    for (let d = new Date(2026, 11, 8); d <= end; d.setDate(d.getDate() + 28)) {
+      if (d.getDay() === 2) add(clone(d), icon(ICONS.fishing, '낚시'));
+    }
+
+    // 제설 (제설 특공대) : 4주 간격 화~목, 첫날 화요일만 표시 (낚시와 2주 간격, 2026-12-22)
+    for (let d = new Date(2026, 11, 22); d <= end; d.setDate(d.getDate() + 28)) {
+      if (d.getDay() === 2) add(clone(d), icon(ICONS.snow, '제설'));
+    }
+
     return map;
   }
 
@@ -332,6 +346,8 @@ img[src*="winter-siege-fortress-gate"]{object-fit:cover !important;object-positi
     '연작':    { bg:'#ecfccb', fg:'#3f6212' },
     '연총':    { bg:'#f5e6d3', fg:'#8a5a2b' },
     '얼불':    { bg:'#e0f2fe', fg:'#c2410c' },
+    '낚시':    { bg:'#cffafe', fg:'#155e75' },
+    '제설':    { bg:'#eef2f7', fg:'#335577' },
     '곰':      { bg:'#fdf0d3', fg:'#97690a' }
   };
   // 달력 칸이 좁아서 칸 안에서는 줄여 쓰고, 상세/범례/일정에는 전체 이름
