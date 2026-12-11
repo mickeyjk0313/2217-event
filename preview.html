@@ -416,15 +416,16 @@ h1 small{display:block;font-size:11px;font-weight:600;color:var(--sub);letter-sp
 
   // 다크 모드
   const themeBtn = document.getElementById('themeBtn');
-  function setTheme(dark) {
+  function setTheme(dark, save) {
     document.documentElement.classList.toggle('dark', dark);
     themeBtn.textContent = dark ? '☀️' : '🌙';
-    try { localStorage.setItem('event-theme', dark ? 'dark' : 'light'); } catch(e) {}
+    if (save) { try { localStorage.setItem('event-theme-choice', dark ? 'dark' : 'light'); } catch(e) {} }
   }
   let saved = null;
-  try { saved = localStorage.getItem('event-theme'); } catch(e) {}
-  setTheme(saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches);
-  themeBtn.addEventListener('click', () => setTheme(!document.documentElement.classList.contains('dark')));
+  try { saved = localStorage.getItem('event-theme-choice'); } catch(e) {}
+  // Default is always light (ignore phone/system dark mode); dark only if the user tapped the toggle before.
+  setTheme(saved === 'dark', false);
+  themeBtn.addEventListener('click', () => setTheme(!document.documentElement.classList.contains('dark'), true));
 
   const now = new Date();
   currentYear = now.getFullYear(); currentMonth = now.getMonth();
