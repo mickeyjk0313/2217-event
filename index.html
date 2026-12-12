@@ -205,10 +205,9 @@ img[src*="winter-siege-fortress-gate"]{object-fit:cover !important;object-positi
     // 낚시/제설: 공식 woswiki 이벤트 목록 아이콘 (whiteoutsurvival.wiki/event)
     fishing: 'https://gof-global-wiki.s3.amazonaws.com/wp-content/uploads/2025/05/21123327/jump_icon_40179.png',
     snow: 'https://gof-global-wiki.s3.amazonaws.com/wp-content/uploads/2025/07/jump_icon_40772.png',
-    // 군비/사관/야수처치 (2일 미니 이벤트): 공식 woswiki 이벤트 목록 아이콘 (whiteoutsurvival.wiki/event)
+    // 군비/사관 (2일 미니 이벤트): 공식 woswiki 이벤트 목록 아이콘 (whiteoutsurvival.wiki/event)
     armament: 'https://gof-global-wiki.s3.amazonaws.com/wp-content/uploads/2025/05/22083308/%E5%86%9B%E5%A4%87%E7%AB%9E%E6%BC%94.png',
-    officer: 'https://gof-global-wiki.s3.amazonaws.com/wp-content/uploads/2025/06/%E5%A3%AB%E5%AE%98%E8%AE%A1%E5%88%92-1.png',
-    beasts: 'https://gof-global-wiki.s3.amazonaws.com/wp-content/uploads/2025/09/%E6%B8%85%E7%90%86%E9%87%8E%E5%85%BD.png'
+    officer: 'https://gof-global-wiki.s3.amazonaws.com/wp-content/uploads/2025/06/%E5%A3%AB%E5%AE%98%E8%AE%A1%E5%88%92-1.png'
   };
 
   function icon(imgUrl, label) {
@@ -329,15 +328,14 @@ img[src*="winter-siege-fortress-gate"]{object-fit:cover !important;object-positi
     }
 
     // 2일 미니 이벤트 (14일 로테이션, 48시간 00:00 UTC 시작, 양일 모두 표시)
-    // 순서: 군비1(월) → 사관1(수) → 군비2(금) → 사관2(일) → 야수처치(화)
+    // 순서: 군비1(월) → 사관1(수) → 군비2(금) → 사관2(일)
     // 연작 주(2026-12-07)와 연총 주(2026-12-21)에 맞춰 시작, 서버 군비2 12/11-12 확인
     const mini = [
       // [이름, 아이콘, 첫 시작일]
       ['군비1', ICONS.armament, new Date(2026, 11, 7)],   // 영웅판
       ['사관1', ICONS.officer,  new Date(2026, 11, 9)],   // 마석판
       ['군비2', ICONS.armament, new Date(2026, 11, 11)],  // 장비판 (미스릴)
-      ['사관2', ICONS.officer,  new Date(2026, 11, 13)],  // 보석 설계도판
-      ['야수처치', ICONS.beasts, new Date(2026, 11, 15)]  // 근처 야수 처치 (추정 앵커)
+      ['사관2', ICONS.officer,  new Date(2026, 11, 13)]   // 보석 설계도판
     ];
     for (const [name, iconUrl, start] of mini) {
       for (let d = clone(start); d <= end; d.setDate(d.getDate() + 14)) {
@@ -375,7 +373,6 @@ img[src*="winter-siege-fortress-gate"]{object-fit:cover !important;object-positi
     '군비2':   { bg:'#e8e3d9', fg:'#5b4a2f' },
     '사관1':   { bg:'#dde6f0', fg:'#35506e' },
     '사관2':   { bg:'#dde6f0', fg:'#35506e' },
-    '야수처치': { bg:'#dcead8', fg:'#3f6212' },
     '곰':      { bg:'#fdf0d3', fg:'#97690a' }
   };
   // 달력 칸이 좁아서 칸 안에서는 줄여 쓰고, 상세/범례/일정에는 전체 이름
@@ -384,8 +381,7 @@ img[src*="winter-siege-fortress-gate"]{object-fit:cover !important;object-positi
     '군비1':'영웅 조각 · 전문가 · 영주장비 · 불의 수정/정제 · 가속',
     '군비2':'미스릴 · 마석 · 전무 · 영주장비 · 불의 수정/정제 · 가속',
     '사관1':'보석 · 훈련/승급 · 마석 · 전무 · 미스릴',
-    '사관2':'영주장비 · 영웅 조각 · 마석 · 전무 · 미스릴',
-    '야수처치':'야수 1점 · 폴라 집결 3점 (직접 시작) · 80점 목표' };
+    '사관2':'영주장비 · 영웅 조각 · 마석 · 전무 · 미스릴' };
   const ORDER = Object.keys(META);
   const WEEK = ['일','월','화','수','목','금','토'];
 
@@ -490,7 +486,7 @@ img[src*="winter-siege-fortress-gate"]{object-fit:cover !important;object-positi
     }
 
     // 곰과 2일 미니 이벤트는 너무 잦아 주요 일정에서는 제외 (달력에는 그대로 표시)
-    const MINI = ['군비1','군비2','사관1','사관2','야수처치'];
+    const MINI = ['군비1','군비2','사관1','사관2'];
     const rows = [];
     for (const k of future) {
       for (const e of eventsOn(k)) if (e.name !== '곰' && !MINI.includes(e.name)) rows.push({ k, e });
