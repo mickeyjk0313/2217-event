@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>감자의 게임 달력</title>
 <link rel="icon" id="favicon">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#eef2f7">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="감자달력">
+<link rel="apple-touch-icon" sizes="180x180" href="/api/icon?size=180">
 <style>
 :root{
   --bg:#eef2f7; --card:#fff; --ink:#0f172a; --sub:#64748b; --faint:#94a3b8;
@@ -576,6 +583,11 @@ img[src*="winter-siege-fortress-gate"]{object-fit:cover !important;object-positi
   renderLegend();
   render();
   renderHeroAndUpcoming();
+</script>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+  }
 </script>
 </body>
 </html>
