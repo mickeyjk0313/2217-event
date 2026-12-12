@@ -390,8 +390,8 @@ img[src*="winter-siege-fortress-gate"]{object-fit:cover !important;object-positi
   const WEEK = ['일','월','화','수','목','금','토'];
 
   // 연작 기간 미니 이벤트 효율 (사용자 제공): 연작 주(월요일 시작, 4주 간격) 요일별 추천 업그레이드
-  // 월 건설 / 화 전문가·헬리연구·불수 조각 / 수 보석 / 목 병뽑 / 금 불수·영주 / 토 마석·미스릴·전무 / 일 영주장비
-  const SHOWDOWN_EFFICIENCY = ['영주장비', '건설', '전문가 · 헬리연구 · 불수 조각', '보석', '병뽑', '불수 · 영주', '마석 · 미스릴 · 전무'];
+  // 월 건설 / 화 전문가·T12 연구·불수 조각 (헬리=T11, 지금은 T12) / 수 보석 / 목 병뽑 / 금 불수·영주 / 토 마석·미스릴·전무 / 일 영주장비
+  const SHOWDOWN_EFFICIENCY = ['영주장비', '건설', '전문가 · T12 연구 · 불수 조각', '보석', '병뽑', '불수 · 영주', '마석 · 미스릴 · 전무'];
   function showdownEfficiencyNote(d) {
     const anchor = new Date(2026, 11, 7); // 연작 첫 월요일 (서버 확인), 이후 28일 간격
     const diff = Math.round((midnight(d) - anchor) / 86400000);
