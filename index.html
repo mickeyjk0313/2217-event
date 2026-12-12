@@ -70,6 +70,8 @@ h1 small{display:block;font-size:11px;font-weight:600;color:var(--sub);letter-sp
 .chip{display:flex;align-items:center;gap:3px;border-radius:6px;padding:2px 4px;font-size:9.5px;font-weight:800;letter-spacing:-.03em;line-height:1.25;background:var(--cbg);color:var(--cfg);white-space:nowrap;overflow:hidden}
 .chip img{display:none;width:14px;height:14px;border-radius:4px;object-fit:contain;flex-shrink:0}
 .chip.major{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--cfg) 35%,transparent)}
+/* SVS·드엠: 달력 칸에서도 별·굵은 글씨·진한 테두리로 강조 (먼 날짜도 보이게) */
+.chip.highlight{font-weight:900;box-shadow:inset 0 0 0 1.5px var(--cfg);background:color-mix(in srgb,var(--cbg) 70%,var(--cfg) 30%)}
 
 /* ── 범례/필터 ── */
 .legend{display:flex;gap:6px;overflow-x:auto;padding:12px 2px 2px;scrollbar-width:none}
@@ -386,6 +388,7 @@ img[src*="winter-siege-fortress-gate"]{object-fit:cover !important;object-positi
     '사관1':'보석 · 훈련/승급 · 마석 · 전무 · 미스릴',
     '사관2':'영주장비 · 영웅 조각 · 마석 · 전무 · 미스릴' };
   const ORDER = Object.keys(META);
+  const HIGHLIGHT = ['SVS', '드엠']; // 가장 중요한 일정
   const WEEK = ['일','월','화','수','목','금','토'];
 
   // 연작 기간 미니 이벤트 효율 (사용자 제공): 연작 주(월요일 시작, 4주 간격) 요일별 추천 업그레이드
@@ -440,7 +443,7 @@ img[src*="winter-siege-fortress-gate"]{object-fit:cover !important;object-positi
       const dow = dateObj.getDay();
       html += `<button class="cell ${key===todayStr?'today':''} ${key===selected?'sel':''} ${key<todayStr?'past':''}" data-key="${key}">
         <span class="num ${dow===0?'sun':dow===6?'sat':''}">${d}</span>
-        ${evs.map(e => `<span class="chip ${META[e.name]?.major?'major':''}" style="${vars(e.name)}"><img src="${e.icon}" alt="" loading="lazy">${SHORT[e.name] || e.name}</span>`).join('')}
+        ${evs.map(e => `<span class="chip ${META[e.name]?.major?'major':''} ${HIGHLIGHT.includes(e.name)?'highlight':''}" style="${vars(e.name)}"><img src="${e.icon}" alt="" loading="lazy">${HIGHLIGHT.includes(e.name)?'★ ':''}${SHORT[e.name] || e.name}</span>`).join('')}
       </button>`;
     }
     document.getElementById('calendarGrid').innerHTML = html;
@@ -492,19 +495,18 @@ img[src*="winter-siege-fortress-gate"]{object-fit:cover !important;object-positi
     const MINI = ['군비1','군비2','사관1','사관2'];
     const rows = [];
     for (const k of future) {
-      for (const e of eventsOn(k)) if (e.name !== '곰' && e.name !== '요새' && !MINI.includes(e.name)) rows.push({ k, e });
-      if (rows.length >= 10) break;
-    }
-    // SVS·드엠 강조, D- 표시는 7일 이내만 (먼 일정은 날짜만)
-    const HIGHLIGHT = ['SVS', '드엠'];
-    document.getElementById('upcoming').innerHTML = rows.slice(0,10).map(({k,e}) => {
       const n = diffDays(now, parseKey(k));
+      if (n > 7) break; // 다가오는 일정은 오늘부터 D-7까지만
+      for (const e of eventsOn(k)) if (e.name !== '곰' && e.name !== '요새' && !MINI.includes(e.name)) rows.push({ k, e, n });
+    }
+    // SVS·드엠 강조 (목록 안에서는 D-7 이내일 때만 나타남)
+    document.getElementById('upcoming').innerHTML = rows.map(({k,e,n}) => {
       const hl = HIGHLIGHT.includes(e.name);
       return `<button class="row ${hl?'highlight':''}" data-key="${k}" style="${vars(e.name)}">
         <img src="${e.icon}" alt="">
         <span><span class="nm">${hl?'⭐ ':''}${e.name}</span><div class="dt">${parseKey(k).getFullYear()}년 ${niceDate(parseKey(k))}</div></span>
-        ${n <= 7 ? `<span class="d ${n===0?'now':''}">${dLabel(n)}</span>` : ''}</button>`;
-    }).join('') || '<div class="no-event" style="padding:10px 2px">예정된 일정이 없어요</div>';
+        <span class="d ${n===0?'now':''}">${dLabel(n)}</span></button>`;
+    }).join('') || '<div class="no-event" style="padding:10px 2px">7일 이내 예정된 일정이 없어요</div>';
     document.querySelectorAll('#upcoming .row').forEach(r =>
       r.addEventListener('click', () => jumpTo(r.dataset.key)));
   }
