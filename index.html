@@ -485,11 +485,11 @@ img[src*="winter-siege-fortress-gate"]{object-fit:cover !important;object-positi
       document.getElementById('svsCard').onclick = () => jumpTo(svsKey);
     }
 
-    // 곰과 2일 미니 이벤트는 너무 잦아 주요 일정에서는 제외 (달력에는 그대로 표시)
+    // 곰, 요새, 2일 미니 이벤트는 너무 잦아 주요 일정에서는 제외 (달력/범례/상세에는 그대로 표시)
     const MINI = ['군비1','군비2','사관1','사관2'];
     const rows = [];
     for (const k of future) {
-      for (const e of eventsOn(k)) if (e.name !== '곰' && !MINI.includes(e.name)) rows.push({ k, e });
+      for (const e of eventsOn(k)) if (e.name !== '곰' && e.name !== '요새' && !MINI.includes(e.name)) rows.push({ k, e });
       if (rows.length >= 6) break;
     }
     document.getElementById('upcoming').innerHTML = rows.slice(0,6).map(({k,e}) => {
