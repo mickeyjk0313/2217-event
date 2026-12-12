@@ -334,9 +334,9 @@ img[src*="winter-siege-fortress-gate"]{object-fit:cover !important;object-positi
     const mini = [
       // [이름, 아이콘, 첫 시작일]
       ['군비1', ICONS.armament, new Date(2026, 11, 7)],   // 영웅판
-      ['사관1', ICONS.officer,  new Date(2026, 11, 9)],   // 에센스 스톤판
+      ['사관1', ICONS.officer,  new Date(2026, 11, 9)],   // 마석판
       ['군비2', ICONS.armament, new Date(2026, 11, 11)],  // 장비판 (미스릴)
-      ['사관2', ICONS.officer,  new Date(2026, 11, 13)],  // 부적 설계도판
+      ['사관2', ICONS.officer,  new Date(2026, 11, 13)],  // 보석 설계도판
       ['야수처치', ICONS.beasts, new Date(2026, 11, 15)]  // 근처 야수 처치 (추정 앵커)
     ];
     for (const [name, iconUrl, start] of mini) {
@@ -381,10 +381,10 @@ img[src*="winter-siege-fortress-gate"]{object-fit:cover !important;object-positi
   // 달력 칸이 좁아서 칸 안에서는 줄여 쓰고, 상세/범례/일정에는 전체 이름
   const SHORT = { '바람의 공성전':'공성전', '군비1':'군비', '군비2':'군비', '사관1':'사관', '사관2':'사관' };
   const EVENT_NOTES = { '바람의 공성전':'화요일 23:00 UTC 연맹 확정 (매칭)<br>목요일 부대 등록 (무공 등록 마감) · 무공 뛰는 연맹에서 공성전도 해야 해요', '얼불':'월~화 등록 · 수 예선',
-    '군비1':'영웅 조각 · 전문가 · 족장 장비 · 불의 수정/정제 · 가속',
-    '군비2':'미스릴 · 에센스 스톤 · 위젯 · 족장 장비 · 불의 수정/정제 · 가속',
-    '사관1':'족장 부적 · 훈련/승급 · 에센스 스톤 · 위젯 · 미스릴',
-    '사관2':'족장 장비 · 영웅 조각 · 에센스 스톤 · 위젯 · 미스릴',
+    '군비1':'영웅 조각 · 전문가 · 영주장비 · 불의 수정/정제 · 가속',
+    '군비2':'미스릴 · 마석 · 전무 · 영주장비 · 불의 수정/정제 · 가속',
+    '사관1':'보석 · 훈련/승급 · 마석 · 전무 · 미스릴',
+    '사관2':'영주장비 · 영웅 조각 · 마석 · 전무 · 미스릴',
     '야수처치':'야수 1점 · 폴라 집결 3점 (직접 시작) · 80점 목표' };
   const ORDER = Object.keys(META);
   const WEEK = ['일','월','화','수','목','금','토'];
