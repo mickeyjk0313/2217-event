@@ -62,10 +62,10 @@ h1 small{display:block;font-size:11px;font-weight:600;color:var(--sub);letter-sp
 .nav button{width:38px;height:38px;border-radius:12px;background:var(--bg);border:1px solid var(--line);font-size:19px;font-weight:700;color:var(--sub);display:grid;place-items:center;line-height:1}
 .nav button:active{transform:scale(.94)}
 .nav button:disabled{opacity:.3;cursor:default}
-.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;--span-ext:9px}
 .dow{text-align:center;font-size:11px;font-weight:800;color:var(--faint);padding:4px 0 7px}
 .dow.sun{color:var(--sun)} .dow.sat{color:var(--sat)}
-.cell{position:relative;text-align:left;background:var(--cell);border:1px solid transparent;border-radius:13px;padding:5px 3px 6px;min-height:74px;display:flex;flex-direction:column;gap:3px;overflow:hidden}
+.cell{position:relative;text-align:left;background:var(--cell);border:1px solid transparent;border-radius:13px;padding:5px 3px 6px;min-height:74px;display:flex;flex-direction:column;gap:3px}
 .cell:active{transform:scale(.97)}
 .cell.blank{background:transparent;pointer-events:none}
 .cell.sel{border-color:var(--blue);box-shadow:0 0 0 1.5px var(--blue) inset}
@@ -80,6 +80,11 @@ h1 small{display:block;font-size:11px;font-weight:600;color:var(--sub);letter-sp
 /* SVS·드엠: 별과 글씨 색/굵기만 강조 (테두리·배경은 다른 칩과 동일하게 유지) */
 .chip.highlight{font-weight:900}
 .chip .star{width:8px;height:8px;flex:0 0 auto;margin-right:-1px;align-self:center}
+/* 3일 이벤트(제설·낚시·꿈속기억): 첫날 이름만, 3일을 하나의 막대로 연결 */
+.chip.span{position:relative;z-index:1}
+.chip.span-start{border-radius:6px 0 0 6px;margin-right:calc(-1 * var(--span-ext))}
+.chip.span-mid{border-radius:0;margin-right:calc(-1 * var(--span-ext))}
+.chip.span-end{border-radius:0 6px 6px 0}
 
 /* ── 범례/필터 ── */
 .legend{display:flex;gap:6px;overflow-x:auto;padding:12px 2px 2px;scrollbar-width:none}
@@ -123,6 +128,7 @@ img[src*="winter-siege-fortress-gate"]{object-fit:cover !important;object-positi
 @media(max-width:380px){
   h1{font-size:15.5px}
   h1 small{font-size:9.5px}
+  .grid{--span-ext:7px}
   .cell{min-height:68px;padding:4px 2px 5px;border-radius:11px}
   .chip{font-size:8.5px;padding:2px 3px}
   .num{font-size:12px;width:21px;height:21px}
@@ -131,7 +137,9 @@ img[src*="winter-siege-fortress-gate"]{object-fit:cover !important;object-positi
 @media(min-width:640px){
   .wrap{padding:0 20px 40px}
   .cal{padding:20px 18px 16px}
-  .grid{gap:6px}
+  .grid{gap:6px;--span-ext:18px}
+  .chip.span-start{border-radius:8px 0 0 8px}
+  .chip.span-end{border-radius:0 8px 8px 0}
   .cell{min-height:104px;padding:7px 6px;border-radius:15px}
   .chip{font-size:11.5px;padding:3px 7px 3px 4px;border-radius:8px}
   .chip .star{width:10px;height:10px}
@@ -300,9 +308,9 @@ img[src*="winter-siege-fortress-gate"]{object-fit:cover !important;object-positi
       if (d.getDay() === 5) add(clone(d), icon(ICONS.fortress, '요새'));
     }
 
-    // 꿈속기억 (꿈속 기억 찾기 / 夢境尋憶) : 4주 간격, 빙왕 주 수~금, 수요일만 표시
+    // 꿈속기억 (꿈속 기억 찾기 / 夢境尋憶) : 4주 간격, 빙왕 주 수~금 3일 모두 표시 (매일 플레이)
     for (let d = new Date(2026, 11, 16); d <= end; d.setDate(d.getDate() + 28)) {
-      if (d.getDay() === 3) add(clone(d), icon(ICONS.dream, '꿈속기억'));
+      for (let i = 0; i < 3; i++) { const dd = clone(d); dd.setDate(dd.getDate() + i); if (dd <= end) add(dd, icon(ICONS.dream, '꿈속기억')); }
     }
 
     // 연작 (연맹 대작전) : 4주 간격, 첫날 월요일만 표시 (2026-12-07 서버 확인)
@@ -331,14 +339,14 @@ img[src*="winter-siege-fortress-gate"]{object-fit:cover !important;object-positi
     }
 
     // 4주 미니게임 순서 (서버 확인): 제설 → (SVS 주 없음) → 낚시 → 꿈속기억
-    // 낚시 (낚시 선수권 대회) : 4주 간격 화~목, 첫날 화요일만 표시 (2026-12-08 서버 확인)
+    // 낚시 (낚시 선수권 대회) : 4주 간격 화~목 3일 모두 표시 (2026-12-08 서버 확인, 매일 플레이)
     for (let d = new Date(2026, 11, 8); d <= end; d.setDate(d.getDate() + 28)) {
-      if (d.getDay() === 2) add(clone(d), icon(ICONS.fishing, '낚시'));
+      for (let i = 0; i < 3; i++) { const dd = clone(d); dd.setDate(dd.getDate() + i); if (dd <= end) add(dd, icon(ICONS.fishing, '낚시')); }
     }
 
-    // 제설 (제설 특공대) : 4주 간격 화~목, 첫날 화요일만 표시 (낚시와 2주 간격, 2026-12-22)
+    // 제설 (제설 특공대) : 4주 간격 화~목 3일 모두 표시 (낚시와 2주 간격, 2026-12-22, 매일 플레이)
     for (let d = new Date(2026, 11, 22); d <= end; d.setDate(d.getDate() + 28)) {
-      if (d.getDay() === 2) add(clone(d), icon(ICONS.snow, '제설'));
+      for (let i = 0; i < 3; i++) { const dd = clone(d); dd.setDate(dd.getDate() + i); if (dd <= end) add(dd, icon(ICONS.snow, '제설')); }
     }
 
     // 2일 미니 이벤트 (14일 로테이션, 48시간 00:00 UTC 시작, 양일 모두 표시)
@@ -382,7 +390,7 @@ img[src*="winter-siege-fortress-gate"]{object-fit:cover !important;object-positi
     '연총':    { bg:'#f5e6d3', fg:'#8a5a2b' },
     '얼불':    { bg:'#e0f2fe', fg:'#c2410c' },
     '낚시':    { bg:'#cffafe', fg:'#155e75' },
-    '제설':    { bg:'#eef2f7', fg:'#335577' },
+    '제설':    { bg:'#dbe7f3', fg:'#335577' },
     '군비1':   { bg:'#e8e3d9', fg:'#5b4a2f' },
     '군비2':   { bg:'#e8e3d9', fg:'#5b4a2f' },
     '사관1':   { bg:'#dde6f0', fg:'#35506e' },
@@ -398,6 +406,20 @@ img[src*="winter-siege-fortress-gate"]{object-fit:cover !important;object-positi
     '사관2':'영주장비 · 영웅 조각 · 마석 · 전무 · 미스릴' };
   const ORDER = Object.keys(META);
   const HIGHLIGHT = ['SVS', '드엠']; // 가장 중요한 일정
+  const SPAN = ['제설', '낚시', '꿈속기억']; // 3일 이벤트: 달력에서 하나의 막대로 연결
+  // 전날/다음날에도 같은 이벤트가 있으면 span 중간/끝으로 판단
+  function spanPos(key, name) {
+    if (!SPAN.includes(name)) return '';
+    const d = parseKey(key);
+    const prev = new Date(d); prev.setDate(prev.getDate() - 1);
+    const next = new Date(d); next.setDate(next.getDate() + 1);
+    const hasPrev = eventsOn(keyOf(prev)).some(e => e.name === name);
+    const hasNext = eventsOn(keyOf(next)).some(e => e.name === name);
+    if (hasPrev && hasNext) return 'mid';
+    if (hasPrev) return 'end';
+    if (hasNext) return 'start';
+    return '';
+  }
   const WEEK = ['일','월','화','수','목','금','토'];
 
   // 연작 기간 미니 이벤트 효율 (사용자 제공): 연작 주(월요일 시작, 4주 간격) 요일별 추천 업그레이드
@@ -449,10 +471,13 @@ img[src*="winter-siege-fortress-gate"]{object-fit:cover !important;object-positi
       const key = keyOf(dateObj);
       let evs = eventsOn(key);
       if (filter) evs = evs.filter(e => e.name === filter);
+      // 3일 막대가 날짜마다 같은 높이에 오도록 span 이벤트를 맨 위에 고정
+      evs = [...evs].sort((a,b) => (SPAN.includes(b.name)?1:0) - (SPAN.includes(a.name)?1:0));
       const dow = dateObj.getDay();
       html += `<button class="cell ${key===todayStr?'today':''} ${key===selected?'sel':''} ${key<todayStr?'past':''}" data-key="${key}">
         <span class="num ${dow===0?'sun':dow===6?'sat':''}">${d}</span>
-        ${evs.map(e => `<span class="chip ${META[e.name]?.major?'major':''} ${HIGHLIGHT.includes(e.name)?'highlight':''}" style="${vars(e.name)}"><img src="${e.icon}" alt="" loading="lazy">${HIGHLIGHT.includes(e.name)?'<svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z" fill="#f6b73c" stroke="#d98a12" stroke-width="1.4" stroke-linejoin="round"/></svg>':''}${SHORT[e.name] || e.name}</span>`).join('')}
+        ${evs.map(e => { const sp = spanPos(key, e.name); const showName = !sp || sp === 'start' || d === 1;
+          return `<span class="chip ${META[e.name]?.major?'major':''} ${HIGHLIGHT.includes(e.name)?'highlight':''} ${sp?'span span-'+sp:''}" style="${vars(e.name)}">${showName?`<img src="${e.icon}" alt="" loading="lazy">${HIGHLIGHT.includes(e.name)?'<svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z" fill="#f6b73c" stroke="#d98a12" stroke-width="1.4" stroke-linejoin="round"/></svg>':''}${SHORT[e.name] || e.name}`:'&nbsp;'}</span>`; }).join('')}
       </button>`;
     }
     document.getElementById('calendarGrid').innerHTML = html;
@@ -506,7 +531,12 @@ img[src*="winter-siege-fortress-gate"]{object-fit:cover !important;object-positi
     for (const k of future) {
       const n = diffDays(now, parseKey(k));
       if (n > 7) break; // 다가오는 일정은 오늘부터 D-7까지만
-      for (const e of eventsOn(k)) if (e.name !== '곰' && e.name !== '요새' && !MINI.includes(e.name)) rows.push({ k, e, n });
+      for (const e of eventsOn(k)) {
+        if (e.name === '곰' || e.name === '요새' || MINI.includes(e.name)) continue;
+        const sp = spanPos(k, e.name);
+        if (sp && sp !== 'start' && n !== 0) continue; // 3일 이벤트는 시작일만 (진행 중이면 오늘만)
+        rows.push({ k, e, n });
+      }
     }
     // SVS·드엠 강조 (목록 안에서는 D-7 이내일 때만 나타남)
     document.getElementById('upcoming').innerHTML = rows.map(({k,e,n}) => {
