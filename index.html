@@ -410,6 +410,7 @@ img[src*="winter-siege-fortress-gate"]{object-fit:cover !important;object-positi
     '사관1':'보석 · 훈련/승급 · 마석 · 전무 · 미스릴',
     '사관2':'영주장비 · 영웅 조각 · 마석 · 전무 · 미스릴' };
   const ORDER = Object.keys(META);
+  const LEGEND = ['SVS', '내부솔라', '협곡', '드엠', '무공']; // 범례/필터에는 이 일정만 표시 (달력 격자 일정은 그대로)
   const HIGHLIGHT = ['SVS', '드엠']; // 가장 중요한 일정
   const SPAN = ['제설', '낚시', '꿈속기억']; // 3일 이벤트: 달력에서 하나의 막대로 연결
   // 전날/다음날에도 같은 이벤트가 있으면 span 중간/끝으로 판단
@@ -561,7 +562,7 @@ img[src*="winter-siege-fortress-gate"]{object-fit:cover !important;object-positi
       for (const e of eventsOn(k)) if (!iconOf[e.name]) iconOf[e.name] = e.icon;
     document.getElementById('legend').innerHTML =
       `<button class="leg all ${!filter?'on':''}" data-f="">전체</button>` +
-      ORDER.filter(n => iconOf[n]).map(n =>
+      LEGEND.filter(n => iconOf[n]).map(n =>
         `<button class="leg ${filter===n?'on':''}" data-f="${n}" style="${vars(n)}"><img src="${iconOf[n]}" alt="">${n}</button>`).join('');
     document.querySelectorAll('#legend .leg').forEach(b =>
       b.addEventListener('click', () => {
