@@ -51,6 +51,7 @@ h1 small{display:block;font-size:11px;font-weight:600;color:var(--sub);letter-sp
 .no-event{font-size:13px;color:var(--sub);font-weight:600}
 .big-chip{display:inline-flex;align-items:center;gap:6px;padding:5px 11px 5px 6px;border-radius:99px;font-size:13px;font-weight:750;background:var(--cbg);color:var(--cfg)}
 .big-chip img{width:20px;height:20px;border-radius:6px;object-fit:contain;background:rgba(255,255,255,.65)}
+.big-chip.no-icon{padding-left:11px}
 .dday{font-size:32px;font-weight:850;letter-spacing:-.03em;line-height:1.1;margin-top:2px;position:relative;z-index:1}
 .svs-sub{font-size:12px;font-weight:650;color:#cfdcff;margin-top:5px;position:relative;z-index:1}
 
@@ -83,6 +84,7 @@ h1 small{display:block;font-size:11px;font-weight:600;color:var(--sub);letter-sp
 .chip.major{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--cfg) 35%,transparent)}
 /* SVS·드엠: 별과 글씨 색/굵기만 강조 (테두리·배경은 다른 칩과 동일하게 유지) */
 .chip.highlight{font-weight:900}
+.chip.birthday{font-size:8.5px;letter-spacing:-.05em;padding:2px 2px}
 .chip .star{width:8px;height:8px;flex:0 0 auto;margin-right:-1px;align-self:center}
 /* 3일 이벤트(제설·낚시·꿈속기억): 첫날 이름만, 3일을 하나의 막대로 연결.
    흰 끊김은 셀 사이 간격(gap)에 정확히 맞춤: 구간 양끝을 셀 바깥 가장자리까지만
@@ -373,6 +375,18 @@ img[src*="winter-siege-fortress-gate"]{object-fit:cover !important;object-positi
       }
     }
 
+    // 생일 (매년): 🎂 이름, 분홍 칩. 주요 일정 목록에는 넣지 않음
+    const BIRTHDAYS = [
+      ['와츄', 2, 18], ['동희', 2, 20], ['두두', 3, 13], ['로제', 6, 5],
+      ['리나', 6, 12], ['햇살콩', 6, 24], ['개망', 9, 19]
+    ];
+    for (let y = 2026; y <= end.getFullYear(); y++) {
+      for (const [name, m, d] of BIRTHDAYS) {
+        const date = new Date(y, m - 1, d);
+        if (date <= end) add(date, '🎂 ' + name);
+      }
+    }
+
     return map;
   }
 
@@ -443,14 +457,14 @@ img[src*="winter-siege-fortress-gate"]{object-fit:cover !important;object-positi
   function eventsOn(key) {
     return (activityMap[key] || []).map(html => {
       const m = html.match(/src="([^"]+)" alt="([^"]+)"/);
-      return m ? { icon:m[1], name:m[2] } : { icon:'', name:html };
-    }).sort((a,b) => ORDER.indexOf(a.name) - ORDER.indexOf(b.name));
+      return m ? { icon:m[1], name:m[2] } : { icon:'', name:html, birthday:html.startsWith('🎂') };
+    }).sort((a,b) => (a.birthday?1:0) - (b.birthday?1:0) || ORDER.indexOf(a.name) - ORDER.indexOf(b.name));
   }
   const keyOf = d => formatLocal(d);
   const parseKey = k => { const [y,m,d] = k.split('-').map(Number); return new Date(y, m-1, d); };
   const midnight = d => new Date(d.getFullYear(), d.getMonth(), d.getDate());
   const diffDays = (a,b) => Math.round((midnight(b) - midnight(a)) / 86400000);
-  const vars = n => { const t = META[n] || {bg:'#e2e8f0',fg:'#475569'}; return `--cbg:${t.bg};--cfg:${t.fg}`; };
+  const vars = n => { const t = META[n] || (n.startsWith('🎂') ? {bg:'#fde4f0',fg:'#c2327a'} : {bg:'#e2e8f0',fg:'#475569'}); return `--cbg:${t.bg};--cfg:${t.fg}`; };
   const dLabel = n => n === 0 ? '오늘' : n > 0 ? 'D-' + n : 'D+' + (-n);
   const niceDate = d => `${d.getMonth()+1}월 ${d.getDate()}일 (${WEEK[d.getDay()]})`;
 
@@ -484,7 +498,7 @@ img[src*="winter-siege-fortress-gate"]{object-fit:cover !important;object-positi
       html += `<button class="cell ${key===todayStr?'today':''} ${key===selected?'sel':''} ${key<todayStr?'past':''}" data-key="${key}">
         <span class="num ${dow===0?'sun':dow===6?'sat':''}">${d}</span>
         ${evs.map(e => { const sp = spanPos(key, e.name); const showName = !sp || sp === 'start' || d === 1;
-          return `<span class="chip ${META[e.name]?.major?'major':''} ${HIGHLIGHT.includes(e.name)?'highlight':''} ${sp?'span span-'+sp:''}" style="${vars(e.name)}">${showName?`<img src="${e.icon}" alt="" loading="lazy">${HIGHLIGHT.includes(e.name)?'<svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z" fill="#f6b73c" stroke="#d98a12" stroke-width="1.4" stroke-linejoin="round"/></svg>':''}${SHORT[e.name] || e.name}`:'&nbsp;'}</span>`; }).join('')}
+          return `<span class="chip ${e.birthday?'birthday':''} ${META[e.name]?.major?'major':''} ${HIGHLIGHT.includes(e.name)?'highlight':''} ${sp?'span span-'+sp:''}" style="${vars(e.name)}">${showName?`${e.icon?`<img src="${e.icon}" alt="" loading="lazy">`:''}${HIGHLIGHT.includes(e.name)?'<svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z" fill="#f6b73c" stroke="#d98a12" stroke-width="1.4" stroke-linejoin="round"/></svg>':''}${SHORT[e.name] || e.name}`:'&nbsp;'}</span>`; }).join('')}
       </button>`;
     }
     document.getElementById('calendarGrid').innerHTML = html;
@@ -502,7 +516,7 @@ img[src*="winter-siege-fortress-gate"]{object-fit:cover !important;object-positi
     document.getElementById('detail').innerHTML = `
       <h2>${d.getFullYear()}년 ${niceDate(d)}${n===0?'<span class="tag">오늘</span>':''}<span class="dd">${dLabel(n)}</span></h2>
       <div class="detail-events">${evs.length
-        ? evs.map(e => `<span class="big-chip" style="${vars(e.name)}"><img src="${e.icon}" alt="">${e.name}</span>`).join('')
+        ? evs.map(e => `<span class="big-chip ${e.icon?'':'no-icon'}" style="${vars(e.name)}">${e.icon?`<img src="${e.icon}" alt="">`:''}${e.name}</span>`).join('')
         : '<span class="no-event">일정이 없는 날이에요</span>'}</div>
       ${evs.filter(e => EVENT_NOTES[e.name]).map(e => `<div class="no-event" style="margin-top:8px">${e.name} · ${EVENT_NOTES[e.name]}</div>`).join('')}
       ${showdownEfficiencyNote(d) ? `<div class="no-event" style="margin-top:8px">${showdownEfficiencyNote(d)}</div>` : ''}`;
@@ -520,7 +534,7 @@ img[src*="winter-siege-fortress-gate"]{object-fit:cover !important;object-positi
     document.getElementById('todayDate').textContent = niceDate(now);
     const evs = eventsOn(todayStr);
     document.getElementById('todayEvents').innerHTML = evs.length
-      ? evs.map(e => `<span class="big-chip" style="${vars(e.name)}"><img src="${e.icon}" alt="">${e.name}</span>`).join('')
+      ? evs.map(e => `<span class="big-chip ${e.icon?'':'no-icon'}" style="${vars(e.name)}">${e.icon?`<img src="${e.icon}" alt="">`:''}${e.name}</span>`).join('')
       : '<span class="no-event">오늘은 일정이 없어요</span>';
 
     const future = Object.keys(activityMap).filter(k => k >= todayStr).sort();
@@ -539,7 +553,7 @@ img[src*="winter-siege-fortress-gate"]{object-fit:cover !important;object-positi
       const n = diffDays(now, parseKey(k));
       if (n > 7) break; // 다가오는 일정은 오늘부터 D-7까지만
       for (const e of eventsOn(k)) {
-        if (e.name === '곰' || e.name === '요새' || MINI.includes(e.name)) continue;
+        if (e.name === '곰' || e.name === '요새' || MINI.includes(e.name) || e.birthday) continue;
         const sp = spanPos(k, e.name);
         if (sp && sp !== 'start' && n !== 0) continue; // 3일 이벤트는 시작일만 (진행 중이면 오늘만)
         rows.push({ k, e, n });
