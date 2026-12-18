@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>2217 EVENT</title>
-<link rel="icon" id="favicon">
-<link rel="manifest" href="/manifest.json">
+<link rel="icon" id="favicon" type="image/png" sizes="192x192" href="/api/icon?size=192&v=seal1">
+<link rel="manifest" href="/manifest.json?v=seal1">
 <meta name="theme-color" content="#eef2f7">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="2217 EVENT">
-<link rel="apple-touch-icon" sizes="180x180" href="/api/icon?size=180">
+<link rel="apple-touch-icon" sizes="180x180" href="/api/icon?size=180&v=seal1">
 <style>
 :root{
   --bg:#eef2f7; --card:#fff; --ink:#0f172a; --sub:#64748b; --faint:#94a3b8;
@@ -700,7 +700,7 @@ html.seal .hero-card.svs{background:linear-gradient(145deg,#1b8ab5,#0d4f73)}
 function apply(m){var s=m==='seal';document.documentElement.classList.toggle('seal',s);logo.src=s?seal:potato;logo.alt=s?'물개':'감자';
 h1.firstChild.textContent=s?'물개의 게임 달력':'감자의 게임 달력';
 document.getElementById('mascotBtn').textContent=s?'🥔':'🦭';
-document.getElementById('favicon').href=logo.src;try{localStorage.setItem('2217-mascot',m)}catch(e){}}
+try{localStorage.setItem('2217-mascot',m)}catch(e){}}
 var saved='potato';try{saved=localStorage.getItem('2217-mascot')||'potato'}catch(e){}
 apply(saved);
 document.getElementById('mascotBtn').onclick=function(){apply(document.documentElement.classList.contains('seal')?'potato':'seal')};
