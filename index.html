@@ -29,7 +29,8 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 .wrap{max-width:880px;margin:0 auto;padding:0 12px calc(28px + env(safe-area-inset-bottom))}
 
 /* ── 상단바 ── */
-.topbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);margin:0 -12px;padding:calc(10px + env(safe-area-inset-top)) 12px 10px}
+.topbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);margin:0 -12px;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 10px}
+@media (display-mode:standalone){.topbar{padding-top:calc(10px + max(env(safe-area-inset-top,0px),28px))}}
 .topbar-in{max-width:856px;margin:0 auto;display:flex;align-items:center;gap:10px}
 .logo{width:44px;height:44px;flex-shrink:0;display:block;object-fit:contain;filter:drop-shadow(0 4px 6px rgba(15,23,42,.18))}
 h1{font-size:18px;font-weight:800;letter-spacing:-.02em;line-height:1.15;white-space:nowrap;min-width:0}
